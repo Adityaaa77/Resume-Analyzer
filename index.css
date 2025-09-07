@@ -1,0 +1,41 @@
+/* Body + Animated Gradient Background */
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #000000);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  color: #fff;
+  overflow-x: hidden; /* Just in case for horizontal scroll */
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Watermark Bottom-Right */
+body::after {
+  content: "To remove watermark buy premium subscription of ₹19";
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Optional: 3D Background or other elements behind content */
+.watermark {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-30deg);
+  font-size: 5rem;
+  color: rgba(255,255,255,0.05);
+  pointer-events: none;
+  z-index: 1;
+  user-select: none;
+}
